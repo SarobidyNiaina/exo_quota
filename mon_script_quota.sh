@@ -1,9 +1,9 @@
-#/bin/bash
+#!/bin/bash
 
 
 ajout_cron()
 {
-        cmd="/usr/local/sbin/quota.sh"
+        cmd=$(realpath "$0")   # Chemin absolu du script courant
         option="0 7 * *  *"
         crontab -l 2>/dev/null | grep -F "$cmd" >/dev/null
         if [ "$?" -ne 0 ]; then
@@ -97,5 +97,4 @@ verif_quota_home2()
 
 creation_quota_home
 creation_inode_data
-
 verif_quota_home2
